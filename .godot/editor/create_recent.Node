@@ -1,0 +1,11 @@
+Node
+StateMachine
+AnimationPlayer
+TileMapLayer
+Node2D
+TileMap
+CollisionShape2D
+StaticBody2D
+Camera2D
+AnimatedSprite2D
+CharacterBody2D
