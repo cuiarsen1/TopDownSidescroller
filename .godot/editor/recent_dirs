@@ -1,5 +1,6 @@
-res://assets/Knight_player
-res://assets/Knight_Player
-res://scripts
-res://scenes
+res://entities/
+res://assets/Knight_player/
+res://assets/Knight_Player/
+res://scripts/
+res://scenes/
 res://

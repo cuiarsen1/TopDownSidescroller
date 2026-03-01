@@ -32,19 +32,13 @@ func exit():
 		anim_sprite.animation_finished.disconnect(_on_animation_finished)
 
 func physics_update(_delta):
-	if not actor.is_on_floor():
-		var direction = actor.get_input_direction()
-		actor.velocity.x = direction * actor.speed * 0.8
-	else:
-		actor.apply_friction(_delta)
+	actor.apply_friction(_delta)
 
 func _on_animation_finished():
 	# Check if we are still in this state and the correct animation finished
 	if state_machine.current_state == self and get_anim_sprite().animation == actor.ANIM_ATTACK_LIGHT and _can_exit:
 		# Determine the state to return to based on current conditions
-		if not actor.is_on_floor():
-			emit_signal("transitioned", "PlayerFall")
-		elif actor.get_input_direction() != 0.0:
+		if actor.get_input_direction().x != 0.0 || actor.get_input_direction().y != 0.0:
 			emit_signal("transitioned", "PlayerWalk")
 		else:
 			emit_signal("transitioned", "PlayerIdle")

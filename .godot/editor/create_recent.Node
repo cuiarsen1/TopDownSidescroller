@@ -1,3 +1,4 @@
+CharacterBody2D
 Node
 StateMachine
 AnimationPlayer
@@ -8,4 +9,3 @@ CollisionShape2D
 StaticBody2D
 Camera2D
 AnimatedSprite2D
-CharacterBody2D

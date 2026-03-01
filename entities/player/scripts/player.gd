@@ -2,15 +2,13 @@ class_name Player
 extends CharacterBody2D
 
 @export var speed: float = 300.0
-@export var jump_velocity: float = -400.0
+var character_direction: Vector2
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var state_machine: StateMachine = $StateMachine
 
 const ANIM_IDLE = "idle"
 const ANIM_WALK = "walk"
-const ANIM_JUMP = "jump"
-const ANIM_FALL = "fall"
 const ANIM_ATTACK_LIGHT = "attack_light"
 const ANIM_ATTACK_HEAVY = "attack_heavy"
 const ANIM_ATTACK_DASH = "attack_dash"
@@ -22,17 +20,12 @@ func _ready():
 	if not state_machine: push_error("Player needs StateMachine")
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
-	
 	move_and_slide()
 	update_facing_direction()
 
-func get_input_direction() -> float:
-	return Input.get_axis("move_left", "move_right")
+func get_input_direction() -> Vector2:
+	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	
 
 func update_facing_direction():
 	if velocity.x > 0:
